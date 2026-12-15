@@ -476,7 +476,16 @@ beta_std = pd.Series({x: model.params[x] * data_reg[x].std() / data_reg["Y"].std
 
 st.sidebar.divider()
 st.sidebar.subheader("Filter data")
-prov_all = sorted(df["Provinsi"].unique())
+provinsi_clean = (
+    df["Provinsi"]
+    .dropna()
+    .astype(str)
+    .str.strip()
+)
+
+prov_all = sorted(
+    provinsi_clean[provinsi_clean != ""].unique()
+)
 f_prov_pilih = st.sidebar.multiselect("Provinsi", prov_all, key="f_prov", placeholder="Semua provinsi")
 f_prov = f_prov_pilih or prov_all          # kosong = semua provinsi
 lo, hi = float(np.floor(df["Y"].min())), float(np.ceil(df["Y"].max()))
